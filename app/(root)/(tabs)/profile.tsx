@@ -10,8 +10,8 @@ export default function ProfileScreen() {
   const { signOut } = useAuth();
 
   const handleSignOut = () => {
-    Alert.alert("Sign Out", "Are your sure you want to sign out?", [
-      { text: "cancel", style: "cancel" },
+    Alert.alert("Sign Out", "Are you sure you want to sign out?", [
+      { text: "Cancel", style: "cancel" },
       {
         text: "Sign Out",
         style: "destructive",
@@ -25,8 +25,9 @@ export default function ProfileScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-brand-body" edges={["top"]}>
-      <TouchableOpacity>
-        <Text onPress={signOut}>Log Out</Text>
+      {user?.fullName ? <Text>{user.fullName}</Text> : null}
+      <TouchableOpacity onPress={handleSignOut}>
+        <Text>Log Out</Text>
       </TouchableOpacity>
     </SafeAreaView>
   );
