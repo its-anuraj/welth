@@ -16,6 +16,7 @@ import {
 
 import { codeSchema, signUpSchema } from "../../lib/schemas/auth";
 
+import React from "react";
 import type { signUpFormValues } from "../../lib/schemas/auth";
 
 export default function SignUpScreen() {
